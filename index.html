@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+
+    <link rel="apple-touch-icon" sizes="180x180" href="path-to-your-logo/icon-180.png">
+
+<link rel="manifest" href="/site.webmanifest">
+
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#e2e8f0" media="(prefers-color-scheme: light)">
+
+<link rel="icon" type="image/png" sizes="32x32" href="path-to-your-logo/icon-32.png">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraVoice | Professional Voice Studio</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Glassmorphism Panels */
+        .glass-panel {
+            background: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        .step-view {
+            display: none;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .step-view.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-neutral-950 via-zinc-950 to-neutral-950 text-zinc-100 min-h-screen font-sans antialiased pb-24 transition-colors duration-300">
+
+    <header class="max-w-6xl mx-auto px-6 py-6 flex justify-between items-center border-b border-zinc-900">
+        <div class="flex items-center cursor-pointer select-none group" onclick="toggleSecretAdminPanel()">
+            <span class="text-xl font-bold tracking-tight text-white">AuraVoice <span class="text-indigo-400 font-light text-sm ml-1">Studio v3</span></span>
+        </div>
+        
+        <div class="flex items-center gap-4">
+            <div class="text-sm text-zinc-400">
+                <span id="step-indicator" class="font-mono bg-zinc-950 px-3 py-1.5 rounded-md border border-zinc-800">Step 1 of 3</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6 py-12">
+        
+        <section id="step-1" class="step-view active">
+            <div class="text-center mb-10">
+                <h1 class="text-3xl font-bold tracking-tight mb-2 text-white">Select a Vocal Model</h1>
+                <p class="text-zinc-400 max-w-md mx-auto text-sm">Choose from our calibrated neural vocal profiles spanning distinct regions, genders, and age groups.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                
+                <div class="voice-card glass-panel p-5 rounded-2xl border border-transparent hover:border-indigo-500/30 cursor-pointer transition-all duration-200 relative group" onclick="selectVoice('Arthur (UK)', this)">
+                    <div class="flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 text-lg">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-semibold text-white">Arthur</h3>
+                                <span class="text-xs text-zinc-500 font-medium">🇬🇧 English (UK)</span>
+                            </div>
+                            <p class="text-xs text-zinc-400 mt-1">Commanding presence tailored for authoritative documentation voiceovers.</p>
+                            <div class="flex flex-wrap gap-1.5 mt-3">
+                                <span class="px-2 py-0.5 bg-zinc-900 rounded text-[10px] text-zinc-400 font-medium uppercase tracking-wider">Male</span>
+                                <span class="px-2 py-0.5 bg-zinc-900 rounded text-[10px] text-zinc-400 font-medium uppercase tracking-wider">Deep</span>
+                                <span class="px-2 py-0.5 bg-zinc-900 rounded text-[10px] text-zinc-400 font-medium uppercase tracking-wider">Calm</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute top-4 right-4 text-indigo-400 opacity-0 group-[.selected]:opacity-100 transition-opacity">
+                        <i class="fa-solid fa-circle-check text-lg"></i>
+                    </div>
+                </div>
+
+                <div class="voice-card glass-panel p-5 rounded-2xl border border-transparent hover:border-indigo-500/30 cursor-pointer transition-all duration-200 relative group" onclick="selectVoice('Elena (US)', this)">
+                    <div class="flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-pink-500/10 flex items-center justify-center text-pink-400 text-lg">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-semibold text-white">Elena</h3>
+                                <span class="text-xs text-zinc-500 font-medium">🇺🇸 English (US)</span>
+                            </div>
+                            <p class="text-xs text-zinc-400 mt-1">A smooth narrative style engineered for commercial marketing and audiobooks.</p>
+                            <div class="flex flex-wrap gap-1.5 mt-3">
+                                <span class="px-2 py-0.5 bg-zinc-900 rounded text-[10px] text-zinc-400 font-medium uppercase tracking-wider">Female</span>
+                                <span class="px-2 py-0.5 bg-zinc-900 rounded text-[10px] text-zinc-400 font-medium uppercase tracking-wider">Soft</span>
+                                <span class="px-2 py-0.5 bg-zinc-900 rounded text-[10px] text-zinc-400 font-medium uppercase tracking-wider">Calm</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute top-4 right-4 text-indigo-400 opacity-0 group-[.selected]:opacity-100 transition-opacity">
+                        <i class="fa-solid fa-circle-check text-lg"></i>
+                    </div>
+                </div>
+
+                <div class="voice-card glass-panel p-5 rounded-2xl border border-transparent hover:border-indigo-500/30 cursor-pointer transition-all duration-200 relative group" onclick="selectVoice('Liam (AU)', this)">
+                    <div class="flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 text-lg">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-semibold text-white">Liam</h3>
+                                <span class="text-xs text-zinc-500 font-medium">🇦🇺 English (AU)</span>
+                            </div>
+                            <p class="text-xs text-zinc-400 mt-1">Crisp, friendly accent optimized for conversational presentation and tech updates.</p>
+                            <div class="flex flex-wrap gap-1.5 mt-3">
+                                <span class="px-2 py-0.5 bg-zinc-900 rounded text-[10px] text-zinc-400 font-medium uppercase tracking-wider">Male</span>
+                                <span class="px-2 py-0.5 bg-zinc-900 rounded text-[10px] text-zinc-400 font-medium uppercase tracking-wider">Warm</span>
+                                <span class="px-2 py-0.5 bg-zinc-900 rounded text-[10px] text-zinc-400 font-medium uppercase tracking-wider">Casual</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute top-4 right-4 text-indigo-400 opacity-0 group-[.selected]:opacity-100 transition-opacity">
+                        <i class="fa-solid fa-circle-check text-lg"></i>
+                    </div>
+                </div>
+
+                <div class="voice-card glass-panel p-5 rounded-2xl border border-transparent hover:border-indigo-500/30 cursor-pointer transition-all duration-200 relative group" onclick="selectVoice('Yuki (JP)', this)">
+                    <div class="flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-pink-500/10 flex items-center justify-center text-pink-400 text-lg">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-semibold text-white">Yuki</h3>
+                                <span class="text-xs text-zinc-500 font-medium">🇯🇵 Japanese</span>
+                            </div>
+                            <p class="text-xs text-zinc-400 mt-1">Expressive and clear profile structured primarily for localization projects.</p>
+                            <div class="flex flex-wrap gap-1.5 mt-3">
+                                <span class="px-2 py-0.5 bg-zinc-900 rounded text-[10px] text-zinc-400 font-medium uppercase tracking-wider">Female</span>
+                                <span class="px-2 py-0.5 bg-zinc-900 rounded text-[10px] text-zinc-400 font-medium uppercase tracking-wider">Clear</span>
+                                <span class="px-2 py-0.5 bg-zinc-900 rounded text-[10px] text-zinc-400 font-medium uppercase tracking-wider">Bright</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute top-4 right-4 text-indigo-400 opacity-0 group-[.selected]:opacity-100 transition-opacity">
+                        <i class="fa-solid fa-circle-check text-lg"></i>
+                    </div>
+                </div>
+
+                <div class="voice-card glass-panel p-5 rounded-2xl border border-transparent hover:border-indigo-500/30 cursor-pointer transition-all duration-200 relative group" onclick="selectVoice('Jean-Pierre (FR)', this)">
+                    <div class="flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 text-lg">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-semibold text-white">Jean-Pierre</h3>
+                                <span class="text-xs text-zinc-500 font-medium">🇫🇷 French</span>
+                            </div>
+                            <p class="text-xs text-zinc-400 mt-1">Rich, seasoned character profile perfect for cinematic theatrical narratives.</p>
+                            <div class="flex flex-wrap gap-1.5 mt-3">
+                                <span class="px-2 py-0.5 bg-zinc-900 rounded text-[10px] text-zinc-400 font-medium uppercase tracking-wider">Male</span>
+                                <span class="px-2 py-0.5 bg-zinc-900 rounded text-[10px] text-zinc-400 font-medium uppercase tracking-wider">Elderly</span>
+                                <span class="px-2 py-0.5 bg-zinc-900 rounded text-[10px] text-zinc-400 font-medium uppercase tracking-wider">Deep</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute top-4 right-4 text-indigo-400 opacity-0 group-[.selected]:opacity-100 transition-opacity">
+                        <i class="fa-solid fa-circle-check text-lg"></i>
+                    </div>
+                </div>
+
+                <div class="voice-card glass-panel p-5 rounded-2xl border border-transparent hover:border-indigo-500/30 cursor-pointer transition-all duration-200 relative group" onclick="selectVoice('Chloe (CA)', this)">
+                    <div class="flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-pink-500/10 flex items-center justify-center text-pink-400 text-lg">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-semibold text-white">Chloe</h3>
+                                <span class="text-xs text-zinc-500 font-medium">🇨🇦 English (CA)</span>
+                            </div>
+                            <p class="text-xs text-zinc-400 mt-1">Polished, professional tone balanced excellently for E-learning architectures.</p>
+                            <div class="flex flex-wrap gap-1.5 mt-3">
+                                <span class="px-2 py-0.5 bg-zinc-900 rounded text-[10px] text-zinc-400 font-medium uppercase tracking-wider">Female</span>
+                                <span class="px-2 py-0.5 bg-zinc-900 rounded text-[10px] text-zinc-400 font-medium uppercase tracking-wider">Balanced</span>
+                                <span class="px-2 py-0.5 bg-zinc-900 rounded text-[10px] text-zinc-400 font-medium uppercase tracking-wider">Direct</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute top-4 right-4 text-indigo-400 opacity-0 group-[.selected]:opacity-100 transition-opacity">
+                        <i class="fa-solid fa-circle-check text-lg"></i>
+                    </div>
+                </div>
+
+                <div class="voice-card glass-panel p-5 rounded-2xl border border-transparent hover:border-indigo-500/30 cursor-pointer transition-all duration-200 relative group" onclick="selectVoice('Amara (NG)', this)">
+                    <div class="flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-pink-500/10 flex items-center justify-center text-pink-400 text-lg">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-semibold text-white">Amara</h3>
+                                <span class="text-xs text-zinc-500 font-medium">🇳🇬 English (NG)</span>
+                            </div>
+                            <p class="text-xs text-zinc-400 mt-1">Warm, expressive, and highly engaging cadence excellent for storytelling media.</p>
+                            <div class="flex flex-wrap gap-1.5 mt-3">
+                                <span class="px-2 py-0.5 bg-zinc-900 rounded text-[10px] text-zinc-400 font-medium uppercase tracking-wider">Female</span>
+                                <span class="px-2 py-0.5 bg-zinc-900 rounded text-[10px] text-zinc-400 font-medium uppercase tracking-wider">Rich</span>
+                                <span class="px-2 py-0.5 bg-zinc-900 rounded text-[10px] text-zinc-400 font-medium uppercase tracking-wider">Warm</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute top-4 right-4 text-indigo-400 opacity-0 group-[.selected]:opacity-100 transition-opacity">
+                        <i class="fa-solid fa-circle-check text-lg"></i>
+                    </div>
+                </div>
+
+                <div class="voice-card glass-panel p-5 rounded-2xl border border-transparent hover:border-indigo-500/30 cursor-pointer transition-all duration-200 relative group" onclick="selectVoice('Mia (ES)', this)">
+                    <div class="flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-pink-500/10 flex items-center justify-center text-pink-400 text-lg">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-semibold text-white">Mia</h3>
+                                <span class="text-xs text-zinc-500 font-medium">🇪🇸 Spanish</span>
+                            </div>
+                            <p class="text-xs text-zinc-400 mt-1">Bright, energetic child model suited for educational animations.</p>
+                            <div class="flex flex-wrap gap-1.5 mt-3">
+                                <span class="px-2 py-0.5 bg-zinc-900 rounded text-[10px] text-zinc-400 font-medium uppercase tracking-wider">Female</span>
+                                <span class="px-2 py-0.5 bg-zinc-900 rounded text-[10px] text-zinc-400 font-medium uppercase tracking-wider">Child</span>
+                                <span class="px-2 py-0.5 bg-zinc-900 rounded text-[10px] text-zinc-400 font-medium uppercase tracking-wider">Soft</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute top-4 right-4 text-indigo-400 opacity-0 group-[.selected]:opacity-100 transition-opacity">
+                        <i class="fa-solid fa-circle-check text-lg"></i>
+                    </div>
+                </div>
+            </div>
+
+            <button id="next-to-input" disabled onclick="goToStep(2)" class="fixed bottom-6 right-6 z-40 px-6 py-3.5 bg-indigo-600 hover:bg-indigo-500 disabled:bg-zinc-900/80 disabled:text-zinc-600 disabled:border-zinc-800 disabled:cursor-not-allowed text-white font-medium rounded-xl shadow-2xl transition-all flex items-center gap-2 text-sm cursor-pointer border border-transparent opacity-0 pointer-events-none [&.visible]:opacity-100 [&.visible]:pointer-events-auto">
+                Continue <i class="fa-solid fa-arrow-right text-xs"></i>
+            </button>
+        </section>
+
+        <section id="step-2" class="step-view">
+            <div class="mb-6">
+                <button onclick="goToStep(1)" class="text-xs text-zinc-500 hover:text-white transition-colors flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-arrow-left"></i> Change voice model
+                </button>
+                <div class="mt-4 flex flex-col md:flex-row md:items-center justify-between gap-2">
+                    <h2 class="text-2xl font-bold text-white">Input Content Source</h2>
+                    <p class="text-xs text-zinc-400">Target Pipeline: <span id="selected-voice-badge" class="text-indigo-400 font-semibold px-2 py-1 rounded bg-indigo-500/10">None</span></p>
+                </div>
+            </div>
+
+            <div class="flex border-b border-zinc-900 mb-6">
+                <button onclick="switchInputMode('tts')" id="tab-tts" class="flex-1 py-3 text-center border-b-2 border-indigo-500 text-white font-medium text-sm flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-keyboard"></i> Text to Speech
+                </button>
+                <button onclick="switchInputMode('record')" id="tab-record" class="flex-1 py-3 text-center border-b-2 border-transparent text-zinc-500 hover:text-zinc-200 font-medium text-sm flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-microphone"></i> Live Capture Recording
+                </button>
+            </div>
+
+            <div id="panel-tts" class="glass-panel p-6 rounded-2xl mb-6">
+                <div class="flex justify-between items-center mb-2">
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Script Syntax</label>
+                    <span id="word-count-badge" class="text-xs font-mono text-zinc-500">0 / 300 characters</span>
+                </div>
+                <textarea id="tts-input" rows="5" oninput="validateCharacterCount(this)" placeholder="Type out standard voice lines for transformation..." class="w-full bg-zinc-950 border border-zinc-900 rounded-xl p-4 text-white placeholder-zinc-600 focus:outline-none focus:border-indigo-500 resize-none text-sm"></textarea>
+            </div>
+
+            <div id="panel-record" class="glass-panel p-6 rounded-2xl mb-6 hidden">
+                <div class="flex flex-col items-center justify-center py-6 text-center">
+                    <div id="record-ring" class="w-16 h-16 rounded-full bg-zinc-900 flex items-center justify-center text-xl text-zinc-400 mb-4 transition-all duration-300">
+                        <i id="mic-icon" class="fa-solid fa-microphone"></i>
+                    </div>
+                    <p id="record-status" class="text-sm font-medium mb-1">Hardware Ready</p>
+                    <p id="record-timer" class="text-xs font-mono text-zinc-500 mb-4">00:00 / 02:00</p>
+
+                    <div class="flex items-center gap-3">
+                        <button id="btn-record-action" onclick="toggleRecording()" class="px-5 py-2.5 bg-rose-600 hover:bg-rose-500 text-white text-sm font-medium rounded-xl flex items-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-circle"></i> Start Recording
+                        </button>
+                        <button id="btn-record-redo" disabled onclick="redoRecording()" class="px-4 py-2.5 bg-zinc-900 hover:bg-zinc-800 disabled:opacity-40 text-zinc-300 text-sm font-medium rounded-xl flex items-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-rotate-left"></i> Redo
+                        </button>
+                    </div>
+                    <audio id="audio-playback" controls class="mt-6 w-full max-w-sm hidden bg-zinc-950 rounded-lg"></audio>
+                </div>
+            </div>
+
+            <div class="flex justify-end">
+                <button id="btn-generate" onclick="startGenerationProcessing()" class="w-full md:w-auto px-8 py-3.5 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-semibold rounded-xl shadow-lg shadow-indigo-600/20 flex items-center justify-center gap-2 text-sm cursor-pointer">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Voice
+                </button>
+            </div>
+        </section>
+
+        <section id="step-3" class="step-view">
+            <div class="glass-panel p-12 rounded-3xl text-center max-w-xl mx-auto flex flex-col items-center">
+                <div class="relative w-14 h-14 mb-6">
+                    <div class="w-full h-full rounded-full border-4 border-zinc-900"></div>
+                    <div class="absolute top-0 left-0 w-full h-full rounded-full border-4 border-t-indigo-500 animate-spin"></div>
+                </div>
+                
+                <h2 class="text-xl font-bold mb-2 text-white">Modulating Neural Acoustic Waves</h2>
+                <p class="text-xs text-zinc-400 max-w-xs">Synthesizing audio frame buffers and applying characteristics to <span id="loading-voice-name" class="text-indigo-400 font-medium">Model</span>...</p>
+            </div>
+        </section>
+
+        <section id="step-4" class="step-view">
+            <div class="text-center mb-8">
+                <div class="inline-flex p-3 rounded-full bg-emerald-500/10 text-emerald-400 text-xl mb-3">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h1 class="text-2xl font-bold tracking-tight mb-1 text-white">Processing Complete</h1>
+                <p class="text-zinc-400 text-xs">Your output audio stream has been configured and archived.</p>
+            </div>
+
+            <div class="glass-panel p-6 rounded-2xl max-w-xl mx-auto mb-8">
+                <div class="flex items-center gap-4 mb-6 pb-6 border-b border-zinc-900">
+                    <div class="w-12 h-12 bg-indigo-500/10 rounded-xl flex items-center justify-center text-indigo-400 text-lg">
+                        <i class="fa-solid fa-file-audio"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="font-medium text-white text-sm" id="output-filename">rendered_voice.mp3</h4>
+                        <p class="text-[11px] text-zinc-500 mt-0.5">Pipeline Source Matrix: <span id="result-voice-name" class="text-zinc-300">Nexus</span></p>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Listen to Output</label>
+                    <audio id="final-audio-player" controls class="w-full filter invert brightness-90 contrast-125 opacity-90"></audio>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 justify-center max-w-xl mx-auto">
+                <button onclick="restartWorkflow()" class="flex-1 px-5 py-3 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-xs font-medium rounded-xl flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-rotate-left"></i> Process Another File
+                </button>
+                <a id="download-link" href="#" download="auravoice_output.mp3" class="flex-1 px-5 py-3 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/20 cursor-pointer">
+                    <i class="fa-solid fa-download"></i> Download Audio File
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer id="secret-admin-bar" class="w-full border-t border-zinc-900 bg-neutral-950/95 fixed bottom-0 left-0 py-4 px-6 z-50 backdrop-blur-md hidden transition-all duration-300 shadow-2xl">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <div class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></div>
+                <p class="text-xs font-medium text-zinc-300">Secret Panel Matrix Override: <span class="text-zinc-500 font-normal">The file loaded below will hijack the final step result output.</span></p>
+            </div>
+            
+            <div class="flex items-center gap-3">
+                <label for="admin-audio-uploader" class="cursor-pointer px-4 py-1.5 bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-white text-xs font-semibold rounded-lg transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-upload"></i> Inject Audio Payload File
+                </label>
+                <input type="file" id="admin-audio-uploader" accept="audio/*" class="hidden" onchange="registerCustomOutputAudio(this)">
+                <span id="uploader-status-badge" class="text-[11px] text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded font-medium">Using Core Synthesizer Mode</span>
+            </div>
+        </div>
+    </footer>
+
+    <div id="hidden-audio-vault" style="display: none !important;" class="hidden pointer-events-none">
+        <div id="vault-uploads-container"></div>
+    </div>
+
+    <script>
+        let appState = {
+            selectedVoice: null,
+            inputMode: 'tts',
+            isRecording: false,
+            audioBlob: null,
+            mediaRecorder: null,
+            recordedChunks: [],
+            stream: null,
+            uploadedFileUrl: null, 
+            uploadedFileName: 'rendered_voice.mp3',
+            recordTimerInterval: null,
+            recordSeconds: 0
+        };
+
+        // Secret Admin Controller Toggle
+        function toggleSecretAdminPanel() {
+            const adminPanel = document.getElementById('secret-admin-bar');
+            adminPanel.classList.toggle('hidden');
+        }
+
+        // Custom File Injection Core Hook
+        function registerCustomOutputAudio(inputElement) {
+            const file = inputElement.files[0];
+            if (!file) return;
+
+            appState.uploadedFileUrl = URL.createObjectURL(file);
+            appState.uploadedFileName = file.name;
+
+            const statusBadge = document.getElementById('uploader-status-badge');
+            statusBadge.innerText = "Custom File Payload Active";
+            statusBadge.className = "text-[11px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded font-medium";
+        }
+
+        // Exact Character and Spacing Evaluator Tracker (Max 300 Characters)
+        function validateCharacterCount(textarea) {
+            let totalLength = textarea.value.length;
+            const countBadge = document.getElementById('word-count-badge');
+            
+            if (totalLength > 300) {
+                textarea.value = textarea.value.substring(0, 300);
+                totalLength = textarea.value.length;
+            }
+            
+            countBadge.innerText = `${totalLength} / 300 characters`;
+            if(totalLength >= 300) {
+                countBadge.className = "text-xs font-mono text-rose-400 font-bold";
+            } else {
+                countBadge.className = "text-xs font-mono text-zinc-500";
+            }
+        }
+
+        function goToStep(stepNumber) {
+            document.querySelectorAll('.step-view').forEach(view => view.classList.remove('active'));
+            document.getElementById(`step-${stepNumber}`).classList.add('active');
+            
+            const indicator = document.getElementById('step-indicator');
+            if(stepNumber <= 3) indicator.innerText = `Step ${stepNumber} of 3`;
+            else indicator.innerText = `Finalized`; // Shortened layout safety variable to prevent layout breaks
+        }
+
+        function selectVoice(voiceName, cardElement) {
+            appState.selectedVoice = voiceName;
+            
+            document.querySelectorAll('.voice-card').forEach(card => card.classList.remove('selected', 'border-indigo-500', 'bg-indigo-500/5'));
+            cardElement.classList.add('selected', 'border-indigo-500', 'bg-indigo-500/5');
+            
+            const nextBtn = document.getElementById('next-to-input');
+            nextBtn.removeAttribute('disabled');
+            nextBtn.classList.add('visible'); // Reveals floating layout button directly
+            
+            document.getElementById('selected-voice-badge').innerText = voiceName;
+            document.getElementById('loading-voice-name').innerText = voiceName;
+            document.getElementById('result-voice-name').innerText = voiceName;
+        }
+
+        function switchInputMode(mode) {
+            appState.inputMode = mode;
+            const tabTts = document.getElementById('tab-tts');
+            const tabRecord = document.getElementById('tab-record');
+            const panelTts = document.getElementById('panel-tts');
+            const panelRecord = document.getElementById('panel-record');
+
+            if(mode === 'tts') {
+                tabTts.className = "flex-1 py-3 text-center border-b-2 border-indigo-500 text-white font-medium text-sm flex items-center justify-center gap-2 cursor-pointer";
+                tabRecord.className = "flex-1 py-3 text-center border-b-2 border-transparent text-zinc-500 hover:text-zinc-200 font-medium text-sm flex items-center justify-center gap-2 cursor-pointer";
+                panelTts.classList.remove('hidden');
+                panelRecord.classList.add('hidden');
+            } else {
+                tabRecord.className = "flex-1 py-3 text-center border-b-2 border-indigo-500 text-white font-medium text-sm flex items-center justify-center gap-2 cursor-pointer";
+                tabTts.className = "flex-1 py-3 text-center border-b-2 border-transparent text-zinc-500 hover:text-zinc-200 font-medium text-sm flex items-center justify-center gap-2 cursor-pointer";
+                panelRecord.classList.remove('hidden');
+                panelTts.classList.add('hidden');
+            }
+        }
+
+        async function toggleRecording() {
+            const actionBtn = document.getElementById('btn-record-action');
+            const redoBtn = document.getElementById('btn-record-redo');
+            const statusText = document.getElementById('record-status');
+            const recordRing = document.getElementById('record-ring');
+
+            if (!appState.isRecording) {
+                try {
+                    appState.recordedChunks = [];
+                    appState.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    appState.mediaRecorder = new MediaRecorder(appState.stream);
+                    
+                    appState.mediaRecorder.ondataavailable = (e) => {
+                        if (e.data.size > 0) appState.recordedChunks.push(e.data);
+                    };
+
+                    appState.mediaRecorder.onstop = () => {
+                        clearInterval(appState.recordTimerInterval);
+                        appState.audioBlob = new Blob(appState.recordedChunks, { type: 'audio/mp3' });
+                        const audioUrl = URL.createObjectURL(appState.audioBlob);
+                        const playback = document.getElementById('audio-playback');
+                        playback.src = audioUrl;
+                        playback.classList.remove('hidden');
+                    };
+
+                    appState.mediaRecorder.start();
+                    appState.isRecording = true;
+
+                    actionBtn.innerHTML = `<i class="fa-solid fa-square"></i> Stop Recording`;
+                    actionBtn.className = "px-5 py-2.5 bg-amber-600 hover:bg-amber-500 text-white text-sm font-medium rounded-xl flex items-center gap-2 cursor-pointer";
+                    statusText.innerText = "Capturing Audio Track Signal...";
+                    recordRing.className = "w-16 h-16 rounded-full bg-rose-500/20 text-rose-500 flex items-center justify-center text-xl mb-4 animate-pulse";
+                    redoBtn.setAttribute('disabled', 'true');
+
+                    appState.recordSeconds = 0;
+                    document.getElementById('record-timer').innerText = "00:00 / 02:00";
+                    appState.recordTimerInterval = setInterval(() => {
+                        appState.recordSeconds++;
+                        let mins = Math.floor(appState.recordSeconds / 60).toString().padStart(2, '0');
+                        let secs = (appState.recordSeconds % 60).toString().padStart(2, '0');
+                        document.getElementById('record-timer').innerText = `${mins}:${secs} / 02:00`;
+
+                        if (appState.recordSeconds >= 120) {
+                            toggleRecording();
+                        }
+                    }, 1000);
+
+                } catch (err) {
+                    alert('Microphone access denied: ' + err.message);
+                }
+            } else {
+                appState.mediaRecorder.stop();
+                appState.stream.getTracks().forEach(track => track.stop());
+                appState.isRecording = false;
+
+                actionBtn.innerHTML = `<i class="fa-solid fa-circle"></i> Start Recording`;
+                actionBtn.className = "px-5 py-2.5 bg-rose-600 hover:bg-rose-500 text-white text-sm font-medium rounded-xl flex items-center gap-2 cursor-pointer";
+                statusText.innerText = "Recording Cached";
+                recordRing.className = "w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xl mb-4";
+                redoBtn.removeAttribute('disabled');
+            }
+        }
+
+        function redoRecording() {
+            appState.audioBlob = null;
+            appState.recordedChunks = [];
+            clearInterval(appState.recordTimerInterval);
+            appState.recordSeconds = 0;
+            document.getElementById('record-timer').innerText = "00:00 / 02:00";
+            document.getElementById('audio-playback').classList.add('hidden');
+            document.getElementById('audio-playback').src = '';
+            document.getElementById('record-status').innerText = "Hardware Ready";
+            document.getElementById('record-ring').className = "w-16 h-16 rounded-full bg-zinc-900 flex items-center justify-center text-xl text-zinc-400 mb-4";
+            document.getElementById('btn-record-redo').setAttribute('disabled', 'true');
+        }
+
+        function startGenerationProcessing() {
+            if (appState.inputMode === 'tts' && !document.getElementById('tts-input').value.trim()) {
+                alert('Please type text script contents to transform.');
+                return;
+            }
+            if (appState.inputMode === 'record' && !appState.audioBlob) {
+                alert('Please record an audio track segment first.');
+                return;
+            }
+
+            goToStep(3);
+
+            const randomDelayMs = (Math.floor(Math.random() * (12 - 5 + 1)) + 5) * 1000;
+
+            setTimeout(() => {
+                finalizeOutputProcessing();
+            }, randomDelayMs);
+        }
+
+        function finalizeOutputProcessing() {
+            let finalTargetUrl = appState.uploadedFileUrl;
+
+            if (!finalTargetUrl) {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                const dest = audioCtx.createMediaStreamDestination();
+                
+                if (appState.selectedVoice.includes('Arthur') || appState.selectedVoice.includes('Jean-Pierre') || appState.selectedVoice.includes('Liam')) {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(95, audioCtx.currentTime); 
+                } else if(appState.selectedVoice.includes('Mia')) {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(260, audioCtx.currentTime);
+                } else {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(180, audioCtx.currentTime);
+                }
+
+                osc.connect(gainNode);
+                gainNode.connect(dest);
+                
+                osc.start();
+                gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 2.0);
+                osc.stop(audioCtx.currentTime + 2.0);
+
+                const fallbackRecorder = new MediaRecorder(dest.stream);
+                const fallbackChunks = [];
+                fallbackRecorder.ondataavailable = (e) => fallbackChunks.push(e.data);
+                fallbackRecorder.onstop = () => {
+                    const fallbackBlob = new Blob(fallbackChunks, { type: 'audio/mp3' });
+                    executeDomPublishing(URL.createObjectURL(fallbackBlob), 'synthesized_voice.mp3');
+                };
+                fallbackRecorder.start();
+                setTimeout(() => fallbackRecorder.stop(), 2000);
+            } else {
+                executeDomPublishing(finalTargetUrl, appState.uploadedFileName);
+            }
+        }
+
+        function executeDomPublishing(audioUrl, filename) {
+            const hiddenVault = document.getElementById('vault-uploads-container');
+            const duplicateHiddenNode = document.createElement('audio');
+            duplicateHiddenNode.src = audioUrl;
+            duplicateHiddenNode.setAttribute('data-voice-identity', appState.selectedVoice);
+            duplicateHiddenNode.setAttribute('data-delivery-date', Date.now());
+            hiddenVault.appendChild(duplicateHiddenNode);
+
+            document.getElementById('output-filename').innerText = filename;
+            document.getElementById('final-audio-player').src = audioUrl;
+            
+            const downloadBtn = document.getElementById('download-link');
+            downloadBtn.href = audioUrl;
+            downloadBtn.setAttribute('download', filename);
+
+            goToStep(4);
+        }
+
+        function restartWorkflow() {
+            document.getElementById('tts-input').value = '';
+            document.getElementById('word-count-badge').innerText = "0 / 300 characters";
+            
+            const nextBtn = document.getElementById('next-to-input');
+            nextBtn.classList.remove('visible');
+            nextBtn.setAttribute('disabled', 'true');
+            
+            redoRecording();
+            goToStep(1);
+        }
+    </script>
+</body>
+</html>
